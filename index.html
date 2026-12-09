@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f7f2" />
+  <meta name="description" content="Travelio — garde une trace des pays que tu as visités et imagine tes prochains voyages." />
+  <title>Travelio — le monde à portée de main</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Travelio, accueil"><span class="brand-mark">t</span><span>travelio<span class="brand-dot">.</span></span></a>
+      <div class="side-label">MENU</div>
+      <nav class="side-nav" aria-label="Navigation principale">
+        <button class="nav-link active" data-view="map"><span class="nav-icon">◉</span> Ma carte</button>
+        <button class="nav-link" data-view="planner"><span class="nav-icon">✳</span> Planifier un voyage <span class="new-pill">IA</span></button>
+        <button class="nav-link" data-view="countries"><span class="nav-icon">▦</span> Mes pays</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip"><span class="tip-spark">✦</span><p><strong>Le monde est vaste.</strong><br>Ta prochaine aventure t’attend quelque part.</p><button class="tip-cta" data-view="planner">Trouver l’inspiration <span>↗</span></button></div>
+        <button class="profile account-trigger" data-account-open><span class="avatar account-avatar">?</span><span class="profile-copy"><strong class="account-name">Visiteur</strong><small class="account-caption">Créer un compte</small></span><span class="more">↗</span></button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div class="mobile-brand"><span class="brand-mark">t</span> travelio<span class="brand-dot">.</span></div><div class="breadcrumbs"><span>Mon espace</span><span class="crumb-slash">/</span><strong id="crumbTitle">Ma carte</strong></div><div class="top-actions"><button class="account-button account-trigger" data-account-open aria-label="Compte"><span class="top-avatar account-avatar">?</span><span class="account-short-name">Compte</span></button></div></header>
+
+      <section class="view active" id="mapView">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> TON CARNET DE VOYAGE</div><h1>Le monde à portée <em>de main.</em></h1><p class="lead">Chaque pays raconte une histoire. Voici la tienne.</p></div><button class="primary-button" data-view="planner"><span>＋</span> Préparer un voyage</button></div>
+        <div class="stats-row">
+          <article class="stat-card"><span class="stat-icon visited-icon">✓</span><div><span class="stat-label">Pays visités</span><strong id="visitedStat">8 <small>/ 195</small></strong></div><div class="stat-trend">+2 cette année</div></article>
+          <article class="stat-card"><span class="stat-icon wishlist-icon">♡</span><div><span class="stat-label">Sur ta liste</span><strong id="wishStat">12</strong></div><div class="stat-trend muted-trend">Prochaine étape ?</div></article>
+          <article class="stat-card progress-card"><span class="stat-icon globe-icon">◎</span><div><span class="stat-label">Monde exploré</span><strong id="percentStat">4,1 <small>%</small></strong></div><div class="progress-track"><span style="width:4.1%"></span></div></article>
+        </div>
+        <section class="map-card">
+          <div class="map-toolbar"><div><h2>Ma carte du monde</h2><p>Un petit aperçu de tes grandes aventures.</p></div><div class="map-tools"><label class="search-box"><span>⌕</span><input id="countrySearch" placeholder="Rechercher un pays..." autocomplete="off"><kbd>⌘ K</kbd></label><button class="filter-button" id="filterButton"><span>☷</span> Filtres <b id="filterCount">2</b></button></div></div>
+          <div class="map-legend"><button class="legend-item selected" data-filter="visited"><i class="legend-dot visited-dot"></i> Visités <span id="legendVisited">8</span></button><button class="legend-item selected" data-filter="wishlist"><i class="legend-dot wishlist-dot"></i> À découvrir <span id="legendWishlist">12</span></button><span class="legend-item passive"><i class="legend-dot other-dot"></i> Pas encore</span></div>
+          <div class="map-stage" id="mapStage">
+            <div class="map-grid"></div><div class="map-world-glow"></div>
+            <svg class="world-map" viewBox="0 0 1000 500" role="img" aria-label="Carte du monde interactive">
+              <defs><filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#83a8a0" flood-opacity=".12"/></filter></defs>
+              <g id="countryLayer"></g>
+            </svg>
+            <div class="map-zoom"><button aria-label="Zoom avant" id="zoomIn">＋</button><button aria-label="Zoom arrière" id="zoomOut">−</button><span></span><button aria-label="Recentrer" id="recenter">⌖</button></div>
+            <div class="map-attribution">Frontières : Natural Earth <span>✦</span></div>
+            <div class="country-popover" id="countryPopover"><button class="popover-close" id="closePopover">×</button><span class="popover-eyebrow">TON PROCHAIN SOUVENIR ?</span><strong id="popoverCountry">Japon</strong><p id="popoverStatus">Pas encore exploré</p><div class="popover-actions"><button data-set-status="visited">✓ Visité</button><button data-set-status="wishlist">♡ À découvrir</button><button data-set-status="other">↺ Pas encore</button></div></div>
+          </div>
+          <div class="map-foot"><span><i class="live-dot"></i> Ta carte est à jour</span><button id="resetMap">Réinitialiser la vue <span>↗</span></button></div>
+        </section>
+        <div class="bottom-grid"><section class="mini-card visited-list"><div class="mini-heading"><div><span class="mini-overline">TON CARNET DE VOYAGE</span><h3>Les premiers souvenirs sont à toi</h3></div></div><p class="empty-notice">Les pays que tu marques comme visités ou à découvrir apparaîtront ici. À toi de dessiner ta carte du monde.</p></section><section class="inspiration-card"><div class="inspiration-spark">✦</div><span class="mini-overline">TON PROCHAIN CHAPITRE</span><h3>Et si on partait<br>à l’aventure ?</h3><p>Quelques envies, un budget… et Travelio imagine la suite.</p><button class="inspire-button" data-view="planner">Imaginer mon voyage <span>→</span></button><div class="inspiration-orb"></div></section></div>
+      </section>
+
+      <section class="view" id="plannerView">
+        <div class="page-heading planner-heading"><div><div class="eyebrow"><span class="eyebrow-dot coral"></span> TON PROCHAIN CHAPITRE</div><h1>On part où, <em>cette fois ?</em></h1><p class="lead">Quelques envies suffisent. On s’occupe de l’inspiration.</p></div><div class="ai-badge"><span>✦</span> ASSISTANT TRAVELIO</div></div>
+        <div class="planner-layout"><section class="planner-form-card"><div class="form-intro"><span class="form-icon">✳</span><div><h2>Ton voyage, à ta façon</h2><p>Parle-nous de tes envies, on imagine le reste.</p></div></div>
+          <form id="plannerForm"><label class="field-label" for="destination">Où aimerais-tu partir ?</label><div class="destination-field"><span>⌕</span><input id="destination" placeholder="Une destination, une région ou ‘surprends-moi’" value="Japon"><span class="field-spark">✦</span></div><div class="form-two"><div><label class="field-label" for="duration">Combien de temps ?</label><div class="select-wrap"><select id="duration"><option value="3">3 jours</option><option value="5" selected>5 jours</option><option value="7">1 semaine</option><option value="10">10 jours</option><option value="14">2 semaines</option></select><span>⌄</span></div></div><div><label class="field-label" for="budget">Budget par personne</label><div class="budget-field"><span>€</span><input id="budget" type="number" min="100" value="1500"><span class="budget-unit">EUR</span></div></div></div>
+            <label class="field-label">Qu’est-ce qui te fait vibrer ? <small>Choisis tout ce qui te parle</small></label><div class="interest-pills"><button type="button" class="interest selected">◎ Culture & histoire</button><button type="button" class="interest">⌁ Nature</button><button type="button" class="interest selected">♨ Gastronomie</button><button type="button" class="interest">☼ Détente</button><button type="button" class="interest">⛰ Aventure</button></div><button class="generate-button" type="submit"><span>✦</span> Imaginer mon itinéraire <span class="button-arrow">→</span></button><p class="form-note"><span>✧</span> Une suggestion personnalisée, prête en quelques secondes.</p>
+          </form>
+        </section><section class="planner-result" id="plannerResult"><div class="result-empty"><div class="empty-illustration"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><span class="plane">✈</span></div><span class="mini-overline">UNE PAGE BLANCHE, UN MONDE DE POSSIBLES</span><h2>La prochaine belle histoire<br>commence ici.</h2><p>Renseigne quelques détails et laisse notre assistant te concocter un voyage qui te ressemble.</p><div class="empty-stats"><span><i>✦</i> Selon tes envies</span><span><i>◎</i> Adapté à ton budget</span></div></div></section></div>
+        <section class="saved-plans" id="savedPlansPanel" hidden><div class="mini-heading"><div><span class="mini-overline">TES VOYAGES ENREGISTRÉS</span><h3>À retrouver quand tu veux</h3></div></div><div class="saved-plans-list" id="savedPlansList"></div></section>
+        <div class="planner-note"><span>✦</span> Vérifie les tarifs, horaires et disponibilités avant de réserver.</div>
+      </section>
+
+      <section class="view" id="countriesView"><div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> TON CARNET, EN UN COUP D’ŒIL</div><h1>Des pays, des histoires <em>à vivre.</em></h1><p class="lead">Organise tes souvenirs et garde tes prochaines envies près de toi.</p></div><button class="primary-button" data-view="map">← Retour à la carte</button></div><div class="country-tabs"><button class="country-tab active" data-list="all">Tous <span id="tabAll">20</span></button><button class="country-tab" data-list="visited">Visités <span id="tabVisited">8</span></button><button class="country-tab" data-list="wishlist">À découvrir <span id="tabWishlist">12</span></button></div><div class="country-grid" id="countryGrid"></div></section>
+      <footer class="footer"><span>© 2025 Travelio</span><span>Fait avec <b>♥</b> et l’envie d’ailleurs</span><a href="#">À propos</a></footer>
+    </main>
+    <nav class="mobile-nav"><button class="mobile-nav-link active" data-view="map"><span>◉</span>Carte</button><button class="mobile-nav-link" data-view="planner"><span>✳</span>Planifier</button><button class="mobile-nav-link" data-view="countries"><span>▦</span>Mes pays</button></nav>
+  </div>
+  <dialog class="account-dialog" id="accountDialog" aria-labelledby="accountDialogTitle">
+    <button class="dialog-close" id="closeAccountDialog" aria-label="Fermer">×</button>
+    <div class="auth-panel" id="authPanel"><span class="auth-mark">t</span><span class="mini-overline">TON ESPACE VOYAGEUR</span><h2 id="accountDialogTitle">Heureux de te retrouver.</h2><p class="auth-intro">Connecte-toi pour retrouver ta carte sur tous tes appareils.</p>
+      <div class="auth-tabs"><button type="button" class="auth-tab active" data-auth-mode="login">Connexion</button><button type="button" class="auth-tab" data-auth-mode="signup">Créer un compte</button></div>
+      <form id="authForm"><label class="auth-field" id="nameField" hidden>Ton prénom<input id="authName" type="text" autocomplete="name" placeholder="Ex. Camille"></label><label class="auth-field">Adresse e-mail<input id="authEmail" type="email" autocomplete="email" required placeholder="toi@exemple.fr"></label><label class="auth-field">Mot de passe<input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="8 caractères minimum"></label><div class="auth-error" id="authMessage" role="status"></div><button class="generate-button auth-submit" id="authSubmit" type="submit">Me connecter <span class="button-arrow">→</span></button></form>
+      <p class="auth-privacy"><span>🔒</span> Ta carte et tes voyages restent privés.</p>
+    </div>
+    <div class="signed-in-panel" id="signedInPanel" hidden><span class="auth-mark">✓</span><span class="mini-overline">COMPTE TRAVELIO</span><h2>Tout est bien synchronisé.</h2><p class="auth-intro" id="signedInEmail"></p><p class="auth-privacy">Tes pays et tes itinéraires enregistrés sont associés à ton compte.</p><button class="secondary-button" id="signOutButton">Se déconnecter</button></div>
+    <p class="auth-config-note" id="authConfigNote" hidden>La connexion sera disponible après la configuration du service de comptes. Consulte le README.</p>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
