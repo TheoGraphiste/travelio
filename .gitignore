@@ -1,6 +1,9 @@
 .env
 .env.*
 !.env.example
-supabase/.env
-supabase/.env.*
-!supabase/.env.example
+.firebase/
+node_modules/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.DS_Store

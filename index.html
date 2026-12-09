@@ -18,7 +18,7 @@
       <div class="side-label">MENU</div>
       <nav class="side-nav" aria-label="Navigation principale">
         <button class="nav-link active" data-view="map"><span class="nav-icon">◉</span> Ma carte</button>
-        <button class="nav-link" data-view="planner"><span class="nav-icon">✳</span> Planifier un voyage <span class="new-pill">IA</span></button>
+        <button class="nav-link" data-view="planner"><span class="nav-icon">✳</span> Planifier un voyage <span class="new-pill">GUIDE</span></button>
         <button class="nav-link" data-view="countries"><span class="nav-icon">▦</span> Mes pays</button>
       </nav>
       <div class="sidebar-bottom">
@@ -56,12 +56,12 @@
       </section>
 
       <section class="view" id="plannerView">
-        <div class="page-heading planner-heading"><div><div class="eyebrow"><span class="eyebrow-dot coral"></span> TON PROCHAIN CHAPITRE</div><h1>On part où, <em>cette fois ?</em></h1><p class="lead">Quelques envies suffisent. On s’occupe de l’inspiration.</p></div><div class="ai-badge"><span>✦</span> ASSISTANT TRAVELIO</div></div>
+        <div class="page-heading planner-heading"><div><div class="eyebrow"><span class="eyebrow-dot coral"></span> TON PROCHAIN CHAPITRE</div><h1>On part où, <em>cette fois ?</em></h1><p class="lead">Quelques envies suffisent. On s’occupe de l’inspiration.</p></div><div class="ai-badge"><span>✦</span> GUIDE DE VOYAGE INTÉGRÉ</div></div>
         <div class="planner-layout"><section class="planner-form-card"><div class="form-intro"><span class="form-icon">✳</span><div><h2>Ton voyage, à ta façon</h2><p>Parle-nous de tes envies, on imagine le reste.</p></div></div>
           <form id="plannerForm"><label class="field-label" for="destination">Où aimerais-tu partir ?</label><div class="destination-field"><span>⌕</span><input id="destination" placeholder="Une destination, une région ou ‘surprends-moi’" value="Japon"><span class="field-spark">✦</span></div><div class="form-two"><div><label class="field-label" for="duration">Combien de temps ?</label><div class="select-wrap"><select id="duration"><option value="3">3 jours</option><option value="5" selected>5 jours</option><option value="7">1 semaine</option><option value="10">10 jours</option><option value="14">2 semaines</option></select><span>⌄</span></div></div><div><label class="field-label" for="budget">Budget par personne</label><div class="budget-field"><span>€</span><input id="budget" type="number" min="100" value="1500"><span class="budget-unit">EUR</span></div></div></div>
-            <label class="field-label">Qu’est-ce qui te fait vibrer ? <small>Choisis tout ce qui te parle</small></label><div class="interest-pills"><button type="button" class="interest selected">◎ Culture & histoire</button><button type="button" class="interest">⌁ Nature</button><button type="button" class="interest selected">♨ Gastronomie</button><button type="button" class="interest">☼ Détente</button><button type="button" class="interest">⛰ Aventure</button></div><button class="generate-button" type="submit"><span>✦</span> Imaginer mon itinéraire <span class="button-arrow">→</span></button><p class="form-note"><span>✧</span> Une suggestion personnalisée, prête en quelques secondes.</p>
+            <label class="field-label">Qu’est-ce qui te fait vibrer ? <small>Choisis tout ce qui te parle</small></label><div class="interest-pills"><button type="button" class="interest selected">◎ Culture & histoire</button><button type="button" class="interest">⌁ Nature</button><button type="button" class="interest selected">♨ Gastronomie</button><button type="button" class="interest">☼ Détente</button><button type="button" class="interest">⛰ Aventure</button></div><button class="generate-button" type="submit"><span>✦</span> Imaginer mon itinéraire <span class="button-arrow">→</span></button><p class="form-note"><span>✧</span> Suggestions locales selon tes critères, sans compte externe ni abonnement.</p>
           </form>
-        </section><section class="planner-result" id="plannerResult"><div class="result-empty"><div class="empty-illustration"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><span class="plane">✈</span></div><span class="mini-overline">UNE PAGE BLANCHE, UN MONDE DE POSSIBLES</span><h2>La prochaine belle histoire<br>commence ici.</h2><p>Renseigne quelques détails et laisse notre assistant te concocter un voyage qui te ressemble.</p><div class="empty-stats"><span><i>✦</i> Selon tes envies</span><span><i>◎</i> Adapté à ton budget</span></div></div></section></div>
+        </section><section class="planner-result" id="plannerResult"><div class="result-empty"><div class="empty-illustration"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><span class="plane">✈</span></div><span class="mini-overline">UNE PAGE BLANCHE, UN MONDE DE POSSIBLES</span><h2>La prochaine belle histoire<br>commence ici.</h2><p>Renseigne quelques détails pour obtenir une proposition de séjour, sans créer de compte.</p><div class="empty-stats"><span><i>✦</i> Selon tes envies</span><span><i>◎</i> Adapté à ton budget</span></div></div></section></div>
         <section class="saved-plans" id="savedPlansPanel" hidden><div class="mini-heading"><div><span class="mini-overline">TES VOYAGES ENREGISTRÉS</span><h3>À retrouver quand tu veux</h3></div></div><div class="saved-plans-list" id="savedPlansList"></div></section>
         <div class="planner-note"><span>✦</span> Vérifie les tarifs, horaires et disponibilités avant de réserver.</div>
       </section>
@@ -79,11 +79,9 @@
       <p class="auth-privacy"><span>🔒</span> Ta carte et tes voyages restent privés.</p>
     </div>
     <div class="signed-in-panel" id="signedInPanel" hidden><span class="auth-mark">✓</span><span class="mini-overline">COMPTE TRAVELIO</span><h2>Tout est bien synchronisé.</h2><p class="auth-intro" id="signedInEmail"></p><p class="auth-privacy">Tes pays et tes itinéraires enregistrés sont associés à ton compte.</p><button class="secondary-button" id="signOutButton">Se déconnecter</button></div>
-    <p class="auth-config-note" id="authConfigNote" hidden>La connexion sera disponible après la configuration du service de comptes. Consulte le README.</p>
+    <p class="auth-config-note" id="authConfigNote" hidden>La connexion est momentanément indisponible. Réessaie dans quelques instants.</p>
   </dialog>
   <div class="toast" id="toast" role="status"></div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js"></script>
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

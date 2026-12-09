@@ -1,0 +1,85 @@
+// ===============================================================
+// Assumed Data Model
+//
+// users/{uid}/countries/{countryId}
+//   countryName: string, required, 1–80 characters
+//   status: string, required, "visited" or "wishlist"
+//   updatedAt: timestamp, required
+//
+// users/{uid}/plans/{planId}
+//   destination: string, required, 1–120 characters
+//   durationDays: integer, required, 1–30
+//   budgetEur: integer, required, 100–100000
+//   interests: list of strings, required, at most 8 items
+//   itinerary: map, required, generated travel itinerary
+//   createdAt: timestamp, required
+//
+// All documents are private to the authenticated user whose uid is in the path.
+// ===============================================================
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    function isValidCountry() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['countryName', 'status', 'updatedAt'])
+        && data.keys().hasOnly(['countryName', 'status', 'updatedAt'])
+        && data.countryName is string
+        && data.countryName.size() > 0
+        && data.countryName.size() <= 80
+        && data.status in ['visited', 'wishlist']
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPlan() {
+      let data = request.resource.data;
+      return data.keys().hasAll([
+          'destination', 'durationDays', 'budgetEur', 'interests', 'itinerary', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'destination', 'durationDays', 'budgetEur', 'interests', 'itinerary', 'createdAt'
+        ])
+        && data.destination is string
+        && data.destination.size() > 0
+        && data.destination.size() <= 120
+        && data.durationDays is int
+        && data.durationDays >= 1
+        && data.durationDays <= 30
+        && data.budgetEur is int
+        && data.budgetEur >= 100
+        && data.budgetEur <= 100000
+        && data.interests is list
+        && data.interests.size() <= 8
+        && data.itinerary is map
+        && data.createdAt is timestamp;
+    }
+
+    match /users/{uid}/countries/{countryId} {
+      allow read: if database == 'travelio' && isOwner(uid);
+      allow create, update: if database == 'travelio'
+        && isOwner(uid)
+        && countryId.matches('^[a-z0-9-]{1,80}$')
+        && isValidCountry();
+      allow delete: if database == 'travelio' && isOwner(uid);
+    }
+
+    match /users/{uid}/plans/{planId} {
+      allow read: if database == 'travelio' && isOwner(uid);
+      allow create: if database == 'travelio' && isOwner(uid) && isValidPlan();
+      allow delete: if database == 'travelio' && isOwner(uid);
+      allow update: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
